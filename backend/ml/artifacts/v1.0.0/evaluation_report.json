@@ -1,0 +1,386 @@
+{
+  "model_version": "v1.0.0",
+  "trained_at": "2026-12-04T06:30:52.770101+00:00",
+  "seed": 42,
+  "dataset_provenance": {
+    "dataset_name": "SmartFraud-Synthetic-PaymentRisk-30D",
+    "license": "MIT (synthetic dataset generated in-repo)",
+    "is_synthetic": true,
+    "seed": 42,
+    "num_events": 20000,
+    "num_accounts": 1200,
+    "fraud_count": 613,
+    "fraud_rate": 0.03065,
+    "time_range_start": "2026-11-01T00:00:34.132898+00:00",
+    "time_range_end": "2026-11-30T23:59:00.436923+00:00",
+    "scenario_counts": {
+      "normal": 18448,
+      "legit_high_value_travel": 488,
+      "legit_new_device_spike": 481,
+      "fraud_velocity_burst": 159,
+      "fraud_ato_new_device": 168,
+      "fraud_geo_impossible": 133,
+      "fraud_young_cashout": 123
+    },
+    "limitations": [
+      "100% synthetic distributions; real merchant populations may drift or exhibit novel fraud patterns.",
+      "Binary label reflects simulated post-investigation outcomes rather than real bank chargebacks.",
+      "Designed for model benchmarking, workflow validation, and threshold engineering."
+    ]
+  },
+  "splits": {
+    "method": "chronological_60_20_20",
+    "train_rows": 12000,
+    "train_fraud_count": 363,
+    "train_fraud_rate": 0.0302,
+    "validation_rows": 4000,
+    "validation_fraud_count": 121,
+    "validation_fraud_rate": 0.0302,
+    "test_rows": 4000,
+    "test_fraud_count": 129,
+    "test_fraud_rate": 0.0323
+  },
+  "models": {
+    "unsupervised_baseline": "IsolationForest",
+    "selected_supervised_model": "logistic_regression_baseline",
+    "validation_model_comparison_at_0_5": {
+      "logistic_regression_baseline": {
+        "threshold": 0.5,
+        "precision": 0.5385,
+        "recall": 0.9256,
+        "f1": 0.6809,
+        "false_positive_rate": 0.0247,
+        "pr_auc": 0.8521,
+        "roc_auc": 0.9737,
+        "confusion_matrix": {
+          "tn": 3783,
+          "fp": 96,
+          "fn": 9,
+          "tp": 112
+        }
+      },
+      "random_forest": {
+        "threshold": 0.5,
+        "precision": 0.9386,
+        "recall": 0.8843,
+        "f1": 0.9106,
+        "false_positive_rate": 0.0018,
+        "pr_auc": 0.8229,
+        "roc_auc": 0.9882,
+        "confusion_matrix": {
+          "tn": 3872,
+          "fp": 7,
+          "fn": 14,
+          "tp": 107
+        }
+      },
+      "hist_gradient_boosting": {
+        "threshold": 0.5,
+        "precision": 0.877,
+        "recall": 0.8843,
+        "f1": 0.8807,
+        "false_positive_rate": 0.0039,
+        "pr_auc": 0.8475,
+        "roc_auc": 0.9598,
+        "confusion_matrix": {
+          "tn": 3864,
+          "fp": 15,
+          "fn": 14,
+          "tp": 107
+        }
+      }
+    }
+  },
+  "threshold_selection": {
+    "flag_selection_criterion": "Max validation F1 subject to validation FPR <= 2.5%",
+    "review_selection_criterion": "Max validation recall below flag_threshold subject to FPR <= 6.0%",
+    "selected_review_threshold": 0.05,
+    "selected_flag_threshold": 0.27
+  },
+  "validation_metrics": {
+    "supervised_at_flag_threshold": {
+      "threshold": 0.27,
+      "precision": 0.9099,
+      "recall": 0.8347,
+      "f1": 0.8707,
+      "false_positive_rate": 0.0026,
+      "pr_auc": 0.8577,
+      "roc_auc": 0.9744,
+      "confusion_matrix": {
+        "tn": 3869,
+        "fp": 10,
+        "fn": 20,
+        "tp": 101
+      }
+    },
+    "supervised_at_review_threshold": {
+      "threshold": 0.05,
+      "precision": 0.618,
+      "recall": 0.9091,
+      "f1": 0.7358,
+      "false_positive_rate": 0.0175,
+      "pr_auc": 0.8577,
+      "roc_auc": 0.9744,
+      "confusion_matrix": {
+        "tn": 3811,
+        "fp": 68,
+        "fn": 11,
+        "tp": 110
+      }
+    },
+    "unsupervised_isolation_forest_at_0_65": {
+      "threshold": 0.65,
+      "precision": 0.5415,
+      "recall": 0.9174,
+      "f1": 0.681,
+      "false_positive_rate": 0.0242,
+      "pr_auc": 0.8329,
+      "roc_auc": 0.9869,
+      "confusion_matrix": {
+        "tn": 3785,
+        "fp": 94,
+        "fn": 10,
+        "tp": 111
+      }
+    }
+  },
+  "held_out_test_metrics": {
+    "supervised_at_flag_threshold": {
+      "threshold": 0.27,
+      "precision": 0.936,
+      "recall": 0.907,
+      "f1": 0.9213,
+      "false_positive_rate": 0.0021,
+      "pr_auc": 0.8774,
+      "roc_auc": 0.9743,
+      "confusion_matrix": {
+        "tn": 3863,
+        "fp": 8,
+        "fn": 12,
+        "tp": 117
+      }
+    },
+    "supervised_at_review_threshold": {
+      "threshold": 0.05,
+      "precision": 0.6914,
+      "recall": 0.938,
+      "f1": 0.7961,
+      "false_positive_rate": 0.0139,
+      "pr_auc": 0.8774,
+      "roc_auc": 0.9743,
+      "confusion_matrix": {
+        "tn": 3817,
+        "fp": 54,
+        "fn": 8,
+        "tp": 121
+      }
+    },
+    "unsupervised_isolation_forest_at_0_65": {
+      "threshold": 0.65,
+      "precision": 0.5195,
+      "recall": 0.9302,
+      "f1": 0.6667,
+      "false_positive_rate": 0.0287,
+      "pr_auc": 0.8633,
+      "roc_auc": 0.9827,
+      "confusion_matrix": {
+        "tn": 3760,
+        "fp": 111,
+        "fn": 9,
+        "tp": 120
+      }
+    },
+    "threshold_tradeoffs": [
+      {
+        "threshold": 0.1,
+        "precision": 0.8219,
+        "recall": 0.9302,
+        "f1": 0.8727,
+        "false_positive_rate": 0.0067
+      },
+      {
+        "threshold": 0.15,
+        "precision": 0.8623,
+        "recall": 0.9225,
+        "f1": 0.8914,
+        "false_positive_rate": 0.0049
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.9077,
+        "recall": 0.9147,
+        "f1": 0.9112,
+        "false_positive_rate": 0.0031
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.936,
+        "recall": 0.907,
+        "f1": 0.9213,
+        "false_positive_rate": 0.0021
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.9355,
+        "recall": 0.8992,
+        "f1": 0.917,
+        "false_positive_rate": 0.0021
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.9344,
+        "recall": 0.8837,
+        "f1": 0.9084,
+        "false_positive_rate": 0.0021
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.9333,
+        "recall": 0.8682,
+        "f1": 0.8996,
+        "false_positive_rate": 0.0021
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.9483,
+        "recall": 0.8527,
+        "f1": 0.898,
+        "false_positive_rate": 0.0015
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.9474,
+        "recall": 0.8372,
+        "f1": 0.8889,
+        "false_positive_rate": 0.0015
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.9469,
+        "recall": 0.8295,
+        "f1": 0.8843,
+        "false_positive_rate": 0.0015
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.9455,
+        "recall": 0.8062,
+        "f1": 0.8703,
+        "false_positive_rate": 0.0015
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.9434,
+        "recall": 0.7752,
+        "f1": 0.8511,
+        "false_positive_rate": 0.0015
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.9394,
+        "recall": 0.7209,
+        "f1": 0.8158,
+        "false_positive_rate": 0.0015
+      },
+      {
+        "threshold": 0.75,
+        "precision": 0.9375,
+        "recall": 0.6977,
+        "f1": 0.8,
+        "false_positive_rate": 0.0015
+      },
+      {
+        "threshold": 0.8,
+        "precision": 0.9341,
+        "recall": 0.6589,
+        "f1": 0.7727,
+        "false_positive_rate": 0.0015
+      },
+      {
+        "threshold": 0.85,
+        "precision": 0.925,
+        "recall": 0.5736,
+        "f1": 0.7081,
+        "false_positive_rate": 0.0015
+      },
+      {
+        "threshold": 0.9,
+        "precision": 0.9167,
+        "recall": 0.5116,
+        "f1": 0.6567,
+        "false_positive_rate": 0.0015
+      }
+    ]
+  },
+  "global_feature_importances": [
+    {
+      "feature": "currency",
+      "label": "Currency",
+      "importance": 0.1371
+    },
+    {
+      "feature": "payment_method_category",
+      "label": "Payment Method Category",
+      "importance": 0.1325
+    },
+    {
+      "feature": "merchant_category",
+      "label": "Merchant Category",
+      "importance": 0.132
+    },
+    {
+      "feature": "tx_count_1h",
+      "label": "1-Hour Transaction Velocity",
+      "importance": 0.1233
+    },
+    {
+      "feature": "geo_distance_km",
+      "label": "Geolocation Distance (km)",
+      "importance": 0.1004
+    },
+    {
+      "feature": "new_device_x_ip_risk",
+      "label": "New Device + IP Risk Interaction",
+      "importance": 0.0615
+    },
+    {
+      "feature": "velocity_ratio_1h_24h",
+      "label": "1h/24h Velocity Concentration",
+      "importance": 0.0563
+    },
+    {
+      "feature": "failed_attempts_1h",
+      "label": "Failed Attempts (1h)",
+      "importance": 0.039
+    },
+    {
+      "feature": "tx_count_24h",
+      "label": "24-Hour Transaction Velocity",
+      "importance": 0.0335
+    },
+    {
+      "feature": "amount_vs_avg_ratio",
+      "label": "Spend Multiplier vs 30d Avg",
+      "importance": 0.0309
+    },
+    {
+      "feature": "account_age_days",
+      "label": "Account Age (Days)",
+      "importance": 0.0275
+    },
+    {
+      "feature": "is_night_utc",
+      "label": "Late-Night UTC Window",
+      "importance": 0.0273
+    }
+  ],
+  "governance": {
+    "auto_deploy_enabled": false,
+    "retraining_policy": "Offline manual retraining + validation review + explicit version bump",
+    "limitations": [
+      "Trained and evaluated on synthetic transactions; validate on authorized historical sandbox logs before production use.",
+      "Anomaly score (IsolationForest) measures statistical rarity, NOT calibrated probability of fraud.",
+      "Class imbalance (~2.8%) implies low precision at aggressive low thresholds; human analyst review is essential."
+    ]
+  }
+}
