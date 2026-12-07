@@ -1,0 +1,14 @@
+# SmartFraud AI — Phased Implementation Plan
+
+| Phase | Scope | Key Deliverables | Verification Gate |
+| :--- | :--- | :--- | :--- |
+| **Phase 1** | Workspace Inspection, Requirements, Architecture, Plan | `REQUIREMENTS.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_PLAN.md`, `TASK_CHECKLIST.md`, `.gitignore`, `.env.example` | Document review & directory structure verified |
+| **Phase 2** | Backend Foundation, DB, Migrations, Auth & RBAC | FastAPI app skeleton, config, structured logging, SQLAlchemy 2.0 ORM, Alembic migration, Argon2/bcrypt auth, JWT + revocation, RBAC deps, seed script | `pytest` auth, RBAC, health & DB migration tests pass |
+| **Phase 3** | Synthetic Dataset, Feature Engineering, ML Pipeline | `dataset_generator.py` (30-day chronological synthetic data), `features.py`, `train.py` (IsolationForest + LogisticRegression + RandomForest/HGB), `evaluate.py` (val threshold selection, held-out test metrics), `ML_METHODOLOGY.md` | ML leakage, determinism & held-out metrics tests pass |
+| **Phase 4** | Hybrid Risk Engine, Rules, Explainability, Transaction APIs | `rules_engine.py`, `ml_inference.py`, `risk_engine.py`, `POST /transactions/analyze`, `POST /transactions/batch`, `GET /transactions`, `GET /transactions/{id}`, PII/PAN guard | Risk engine & transaction API integration tests pass |
+| **Phase 5** | Alerts, Cases, Audit Trail, Merchant Tenant Isolation | Alerts API, Cases CRUD/notes/resolution workflow, hash-chained append-only Audit Logs, Merchant API, strict tenant isolation enforcement | Cross-tenant isolation (`403`) & case workflow tests pass |
+| **Phase 6** | AI Investigation Assistant (Gemini + Safe Fallback) | `AIExplainerProvider` abstraction, `GeminiExplainerProvider`, `SafeTemplateFallbackProvider`, prompt-injection sanitizer, schema validator, `/api/v1/ai/explain` | Prompt-injection, fallback & schema validation tests pass |
+| **Phase 7** | Enterprise React + TypeScript Frontend | Vite + Tailwind dark/light dashboard, Overview, Transactions Explorer, Detail + Explainability + AI Panel, Alerts, Cases, Merchants, Models, Audit Logs, Settings | `tsc --noEmit`, `vite build`, Vitest component tests pass |
+| **Phase 8** | Synthetic Demo Simulator & Replay System | Backend demo scenario generator/replay/reset APIs + Frontend Demo Simulator console with live streaming & explicit synthetic labels | Demo API & UI replay workflow tests pass |
+| **Phase 9** | Security, E2E, Linting, Type Checking & Load Testing | Security headers, rate-limit, CORS, Ruff/Black/Mypy, Playwright E2E full flow, local `load_test.py` benchmark | All backend, frontend, E2E & load checks executed & logged |
+| **Phase 10** | Docker, CI, Complete Docs & 5-Min Demo Script | `Dockerfile`s, `docker-compose.yml`, `.github/workflows/ci.yml`, `Makefile`, `README.md`, `THREAT_MODEL.md`, `DEMO_SCRIPT.md` | Full clean test suite pass & doc completeness audit |
