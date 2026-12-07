@@ -1,0 +1,26 @@
+{
+  "dataset_name": "SmartFraud-Synthetic-PaymentRisk-30D",
+  "license": "MIT (synthetic dataset generated in-repo)",
+  "is_synthetic": true,
+  "seed": 42,
+  "num_events": 20000,
+  "num_accounts": 1200,
+  "fraud_count": 613,
+  "fraud_rate": 0.03065,
+  "time_range_start": "2026-11-01T00:00:34.132898+00:00",
+  "time_range_end": "2026-11-30T23:59:00.436923+00:00",
+  "scenario_counts": {
+    "normal": 18448,
+    "legit_high_value_travel": 488,
+    "legit_new_device_spike": 481,
+    "fraud_velocity_burst": 159,
+    "fraud_ato_new_device": 168,
+    "fraud_geo_impossible": 133,
+    "fraud_young_cashout": 123
+  },
+  "limitations": [
+    "100% synthetic distributions; real merchant populations may drift or exhibit novel fraud patterns.",
+    "Binary label reflects simulated post-investigation outcomes rather than real bank chargebacks.",
+    "Designed for model benchmarking, workflow validation, and threshold engineering."
+  ]
+}
