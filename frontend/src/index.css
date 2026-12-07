@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sf-bg-main: #ffffff;
+  --sf-bg-canvas: #f8fafc;
+  --sf-bg-surface: #ffffff;
+  --sf-ink-primary: #0f172a;
+  --sf-ink-secondary: #1e293b;
+  --sf-ink-muted: #1e293b;
+  --sf-brand: #234de0;
+  --sf-brand-hover: #1a3db8;
+  --sf-brand-light: #e8efff;
+  --sf-border: #cbd5e1;
+  --sf-border-strong: #94a3b8;
+  --sf-success: #14532d;
+  --sf-warning: #78350f;
+  --sf-danger: #991b1b;
+  --sf-font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sf-font-heading: "Sora", "Manrope", system-ui, sans-serif;
+  --sf-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root[data-font-style="editorial"] {
+  --sf-font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sf-font-heading: "Outfit", "DM Sans", system-ui, sans-serif;
+}
+
+:root[data-font-style="system"] {
+  --sf-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sf-font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: var(--sf-root-font-size, 22px);
+    font-family: var(--sf-font-sans);
+    color: var(--sf-ink-primary);
+    background-color: var(--sf-bg-main);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  @media (max-width: 1023px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 639px) {
+    html {
+      font-size: 16.5px;
+    }
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 500;
+    font-family: var(--sf-font-sans);
+    color: var(--sf-ink-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--sf-font-heading);
+    color: var(--sf-ink-primary);
+    letter-spacing: -0.02em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--sf-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .sf-hero-heading {
+    font-family: var(--sf-font-heading);
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+  }
+
+  .sf-page-title {
+    font-family: var(--sf-font-heading);
+    font-size: 2.1rem;
+    line-height: 1.16;
+    letter-spacing: -0.028em;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .sf-section-title {
+    font-family: var(--sf-font-heading);
+    font-size: 1.95rem;
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .sf-card-title {
+    font-family: var(--sf-font-heading);
+    font-size: 1.2rem;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+    color: #0f172a;
+  }
+}
+
+.sf-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(35, 77, 224, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 77, 224, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.sf-blueprint-bg {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 80% 10%, rgba(35, 77, 224, 0.11), transparent 68%),
+    radial-gradient(ellipse 55% 45% at 10% 90%, rgba(0, 153, 255, 0.08), transparent 70%),
+    linear-gradient(to right, rgba(35, 77, 224, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 77, 224, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.sf-glass {
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.sf-specular-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    0 20px 44px -16px rgba(35, 77, 224, 0.16);
+}
+
+.sf-hero-glow {
+  background:
+    radial-gradient(ellipse 65% 50% at 75% 18%, rgba(35, 77, 224, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 15% 85%, rgba(0, 153, 255, 0.06), transparent 75%);
+}
+
+@keyframes sf-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sf-signal-flow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sf-animate-in {
+  animation: sf-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sf-signal-dash {
+  stroke-dasharray: 6 6;
+  animation: sf-signal-flow 1.4s linear infinite;
+}
+
+.sf-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-animate-in,
+  .sf-signal-dash {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
