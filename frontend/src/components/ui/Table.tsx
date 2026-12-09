@@ -6,7 +6,7 @@ export const DataTableContainer: React.FC<{ children: React.ReactNode; className
   className = "",
 }) => (
   <div
-    className={`bg-white border border-[#CBD5E1] rounded-[14px] shadow-card overflow-hidden ${className}`}
+    className={`min-w-0 w-full bg-white border border-[#CBD5E1] rounded-[14px] shadow-card overflow-hidden ${className}`}
   >
     <div className="overflow-x-auto">{children}</div>
   </div>

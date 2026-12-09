@@ -234,7 +234,7 @@ export const Layout: React.FC = () => {
           {/* Card 2: Main Navigation Card */}
           <nav
             className={`rounded-[16px] bg-[#102256] border border-[#25459C]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${
-              collapsed ? "p-2 space-y-2" : "p-3 space-y-4"
+              collapsed ? "p-2 space-y-2" : "p-2 space-y-4"
             }`}
           >
             {NAV_GROUPS.map((group) => {
@@ -299,17 +299,7 @@ export const Layout: React.FC = () => {
                                 </span>
                               )}
 
-                              {!collapsed && item.tag && (
-                                <span
-                                  className={`hidden 2xl:inline-block px-2 py-0.5 rounded text-xs font-mono font-bold ${
-                                    active
-                                      ? "bg-[#1D4ED8] text-white border border-white/25"
-                                      : "bg-[#166534] text-[#DCFCE7] border border-[#4ADE80]/40"
-                                  }`}
-                                >
-                                  {item.tag}
-                                </span>
-                              )}
+
                             </>
                           );
                         }}
@@ -370,11 +360,6 @@ export const Layout: React.FC = () => {
               <ChevronRight className="hidden 2xl:inline w-4 h-4 text-[#475569] shrink-0" />
               <span className="font-bold text-[#0F172A] truncate">{currentBreadcrumb}</span>
             </nav>
-
-            <span className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#DCFCE7] border border-[#86EFAC] text-xs font-mono font-bold text-[#14532D] shrink-0">
-              <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse" />
-              Engine Live • v1.0.0
-            </span>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
