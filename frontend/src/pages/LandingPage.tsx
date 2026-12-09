@@ -10,7 +10,6 @@ import {
   Layers,
   Lock,
   Menu,
-  Radar,
   ShieldCheck,
   Sparkles,
   X,
@@ -321,20 +320,16 @@ export const LandingPage: React.FC = () => {
     <div className="min-h-screen bg-white text-[#0F172A] flex flex-col">
       {/* Translucent Optical-Glass Sticky Header */}
       <header className="sticky top-0 z-40 sf-glass border-b border-[#CBD5E1]/90 shadow-[0_1px_12px_rgba(15,23,42,0.04)]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-0">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
+          <div className="flex items-center shrink-0">
             <Link to="/" aria-label="SmartFraud AI Home">
               <BrandLogo size="md" />
             </Link>
-            <span className="hidden 2xl:inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#1E293B] border-l border-[#CBD5E1] pl-4 whitespace-nowrap">
-              <Radar className="w-3.5 h-3.5 text-[#234DE0]" />
-              Track 02 • AI Risk Manager
-            </span>
           </div>
 
           <nav
             aria-label="Marketing Navigation"
-            className="hidden xl:flex items-center gap-4 text-sm font-bold text-[#0F172A] whitespace-nowrap"
+            className="hidden xl:flex items-center gap-5 text-sm font-bold text-[#0F172A] whitespace-nowrap shrink-0"
           >
             <a href="#product" className="hover:text-[#234DE0] transition-colors">
               Product
@@ -356,7 +351,7 @@ export const LandingPage: React.FC = () => {
           <div className="hidden xl:flex items-center gap-3 shrink-0">
             <Link
               to="/login"
-              className="px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:text-[#234DE0] transition-colors"
+              className="px-3.5 py-2 text-sm font-semibold text-[#0F172A] hover:text-[#234DE0] transition-colors whitespace-nowrap"
             >
               {user ? "Switch Account" : "Sign In"}
             </Link>
@@ -522,7 +517,7 @@ export const LandingPage: React.FC = () => {
                 <div
                   role="tablist"
                   aria-label="Interactive risk scenario preview"
-                  className="grid grid-cols-3 gap-1.5 p-1 rounded-[10px] bg-[#F1F5F9] border border-[#CBD5E1]"
+                  className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1 rounded-[10px] bg-[#F1F5F9] border border-[#CBD5E1]"
                 >
                   {HERO_SCENARIOS.map((sc, idx) => {
                     const selected = idx === heroScenarioIdx;
@@ -533,7 +528,7 @@ export const LandingPage: React.FC = () => {
                         aria-selected={selected}
                         type="button"
                         onClick={() => setHeroScenarioIdx(idx)}
-                        className={`px-2 py-2 rounded-[8px] text-[15px] font-bold transition-all duration-150 whitespace-nowrap ${
+                        className={`px-2 py-2 rounded-[8px] text-[15px] font-bold transition-all duration-150 text-center whitespace-normal sm:whitespace-nowrap ${
                           selected
                             ? "bg-white text-[#1E3A8A] shadow-sm border border-[#CBD5E1]"
                             : "text-[#334155] hover:text-[#0F172A]"
@@ -678,7 +673,7 @@ export const LandingPage: React.FC = () => {
                       >
                         {cap.num}
                       </span>
-                      <span className="font-heading text-lg font-bold truncate">{cap.title}</span>
+                      <span className="font-heading text-lg font-bold leading-snug">{cap.title}</span>
                     </div>
                     <ArrowRight
                       className={`w-4 h-4 shrink-0 transition-transform duration-150 ${

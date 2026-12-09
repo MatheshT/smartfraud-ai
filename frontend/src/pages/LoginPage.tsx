@@ -77,7 +77,7 @@ export const LoginPage: React.FC = () => {
       </div>
 
       <div className="flex-1 flex items-center justify-center p-4 sm:p-8">
-        <div className="sf-specular-card w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-[20px] overflow-hidden shadow-modal">
+        <div className="sf-specular-card w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 rounded-[20px] overflow-hidden shadow-modal">
           {/* Left Sculpted Royal-Cobalt Architectural Vault */}
           <div className="lg:col-span-5 relative overflow-hidden bg-[#17358F] bg-gradient-to-br from-[#0F2461] via-[#17358F] to-[#234DE0] text-white p-8 sm:p-9 flex flex-col justify-between space-y-8">
             <svg
@@ -197,10 +197,10 @@ export const LoginPage: React.FC = () => {
                           : "border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#234DE0] hover:bg-white"
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5 min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <div className="flex items-center gap-1.5">
                           {active && <CheckCircle2 className="w-4 h-4 text-[#234DE0] shrink-0" />}
-                          <span className="text-base font-bold text-[#0F172A] truncate">
+                          <span className="text-base font-bold text-[#0F172A]">
                             {acc.label}
                           </span>
                         </div>
