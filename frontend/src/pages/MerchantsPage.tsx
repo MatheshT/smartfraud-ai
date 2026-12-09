@@ -363,8 +363,8 @@ export const MerchantsPage: React.FC = () => {
                     : "brand";
               return (
                 <Card key={m.id} hoverable accent={accentMode} className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs text-[#1E3A8A] font-bold truncate">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs text-[#1E3A8A] font-bold break-all">
                       {m.id}
                     </span>
                     <StatusBadge status={m.status} />

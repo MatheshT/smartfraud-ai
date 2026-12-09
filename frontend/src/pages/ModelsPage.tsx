@@ -84,7 +84,7 @@ export const ModelsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col 2xl:flex-row 2xl:items-center 2xl:justify-between gap-4">
+      <div className="flex flex-col gap-3">
         <div className="min-w-0">
           <h1 className="sf-page-title text-[#0F172A]">Model Performance &amp; Governance</h1>
           <p className="text-base text-[#334155] mt-1">
@@ -221,7 +221,10 @@ export const ModelsPage: React.FC = () => {
           />
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={rep.held_out_test_metrics.threshold_tradeoffs}>
+              <LineChart
+                data={rep.held_out_test_metrics.threshold_tradeoffs}
+                margin={{ top: 8, right: 20, bottom: 4, left: 0 }}
+              >
                 <CartesianGrid strokeDasharray="3 3" stroke="#CBD5E1" />
                 <XAxis
                   dataKey="threshold"
@@ -317,9 +320,9 @@ export const ModelsPage: React.FC = () => {
             subtitle="Permutation importance across held-out chronological evaluation (top behavioral predictors)"
             className="mb-4"
           />
-          <div className="h-64">
+          <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={importances} layout="vertical" margin={{ left: 30, right: 20 }}>
+              <BarChart data={importances} layout="vertical" margin={{ left: 10, right: 24 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis
                   type="number"
@@ -329,8 +332,8 @@ export const ModelsPage: React.FC = () => {
                 <YAxis
                   dataKey="label"
                   type="category"
-                  width={185}
-                  tick={{ fontSize: 13, fill: "#0F172A", fontFamily: "var(--sf-font-sans)" }}
+                  width={290}
+                  tick={{ fontSize: 12.5, fill: "#0F172A", fontFamily: "var(--sf-font-sans)" }}
                 />
                 <Tooltip
                   formatter={(v: number) => [`${v}%`, "Relative Importance"]}
@@ -352,7 +355,7 @@ export const ModelsPage: React.FC = () => {
       )}
 
       {/* Model Comparison + Live Drift */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6">
         <DataTableContainer>
           <div className="p-5 border-b border-[#CBD5E1]">
             <h2 className="sf-card-title text-[#0F172A]">

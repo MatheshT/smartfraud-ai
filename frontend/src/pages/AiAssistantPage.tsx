@@ -107,7 +107,7 @@ export const AiAssistantPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Target Transaction Selector */}
-        <Card padding="none" className="lg:col-span-4 flex flex-col max-h-[680px]">
+        <Card padding="none" className="lg:col-span-5 flex flex-col max-h-[680px]">
           <div className="p-4 border-b border-[#CBD5E1] space-y-3 bg-[#F8FAFC]">
             <h2 className="sf-card-title text-[#0F172A]">Select Event to Investigate</h2>
             <Input
@@ -145,13 +145,13 @@ export const AiAssistantPage: React.FC = () => {
                       active ? "bg-[#E8EFFF] border-l-4 border-[#234DE0]" : "hover:bg-[#F8FAFC]"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-sm font-bold text-[#0F172A] truncate">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="font-mono text-sm font-bold text-[#0F172A] break-all">
                         {tx.external_tx_id}
                       </span>
                       <RiskLevelBadge level={tx.risk_level} />
                     </div>
-                    <div className="flex items-center justify-between text-xs text-[#334155] mt-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#334155] mt-1.5">
                       <span>
                         {tx.currency} {tx.amount.toLocaleString()}
                       </span>
@@ -167,7 +167,7 @@ export const AiAssistantPage: React.FC = () => {
         </Card>
 
         {/* Right: Conversational Investigation Canvas */}
-        <Card padding="none" className="lg:col-span-8 flex flex-col min-h-[600px] max-h-[680px]">
+        <Card padding="none" className="lg:col-span-7 flex flex-col min-h-[640px] overflow-hidden">
           {selectedTx ? (
             <>
               {/* Active Context Header */}

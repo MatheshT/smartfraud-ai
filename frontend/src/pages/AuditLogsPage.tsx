@@ -140,7 +140,7 @@ export const AuditLogsPage: React.FC = () => {
 
       {/* Compliance Summary Cards */}
       {data && (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sf-tabular">
+        <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-4 sf-tabular">
           <Card hoverable accent={data.chain_valid ? "success" : "danger"}>
             <div className="flex items-center justify-between text-xs font-bold text-[#334155]">
               <span>Chain Integrity</span>
@@ -185,7 +185,7 @@ export const AuditLogsPage: React.FC = () => {
               <span>Governance Scope</span>
               <Lock className="w-5 h-5 text-[#234DE0]" />
             </div>
-            <div className="text-lg font-extrabold font-mono text-[#0F172A] mt-2 truncate">
+            <div className="text-lg font-extrabold font-mono text-[#0F172A] mt-2 break-all">
               {user?.merchant_id || "Platform-Wide"}
             </div>
             <div className="text-xs text-[#334155] mt-0.5">Append-only audit stream</div>
@@ -315,13 +315,13 @@ export const AuditLogsPage: React.FC = () => {
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-[#CBD5E1] bg-[#F1F5F9] text-[#0F172A]">
-                    <th className="py-3.5 px-4 font-bold">Seq</th>
-                    <th className="py-3.5 px-4 font-bold">Timestamp</th>
-                    <th className="py-3.5 px-4 font-bold">User</th>
-                    <th className="py-3.5 px-4 font-bold">Action</th>
-                    <th className="py-3.5 px-4 font-bold">Resource</th>
-                    <th className="py-3.5 px-4 font-bold">Event Status</th>
-                    <th className="py-3.5 px-4 font-bold text-right">Inspect</th>
+                    <th className="py-3 px-3 font-bold">Seq</th>
+                    <th className="py-3 px-3 font-bold">Timestamp</th>
+                    <th className="py-3 px-3 font-bold">User</th>
+                    <th className="py-3 px-3 font-bold">Action</th>
+                    <th className="py-3 px-3 font-bold hidden 2xl:table-cell">Resource</th>
+                    <th className="py-3 px-3 font-bold">Status</th>
+                    <th className="py-3 px-3 font-bold text-right">Inspect</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#CBD5E1]">
@@ -331,26 +331,26 @@ export const AuditLogsPage: React.FC = () => {
                       onClick={() => setInspectedItem(item)}
                       className="hover:bg-[#F8FAFC] cursor-pointer transition-colors"
                     >
-                      <td className="py-3.5 px-4 font-mono font-semibold text-[#334155]">
+                      <td className="py-3 px-3 font-mono font-semibold text-[#334155]">
                         #{item.seq_no}
                       </td>
-                      <td className="py-3.5 px-4 text-xs text-[#334155] whitespace-nowrap">
+                      <td className="py-3 px-3 text-xs text-[#334155]">
                         {new Date(item.created_at).toLocaleString()}
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-xs text-[#0F172A]">
+                      <td className="py-3 px-3 font-mono text-xs text-[#0F172A] break-all">
                         {item.actor_email || "anonymous"}
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#1E3A8A]">
+                      <td className="py-3 px-3 font-mono font-bold text-[#1E3A8A] break-all">
                         {item.action}
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-xs text-[#1E293B]">
+                      <td className="py-3 px-3 font-mono text-xs text-[#1E293B] hidden 2xl:table-cell">
                         {item.resource_type}
                         {item.resource_id ? `:${item.resource_id}` : ""}
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-3 px-3">
                         <StatusBadge status={item.outcome} />
                       </td>
-                      <td className="py-3.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
+                      <td className="py-3 px-3 text-right" onClick={(e) => e.stopPropagation()}>
                         <Button
                           variant="ghost"
                           size="sm"
