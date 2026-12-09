@@ -355,12 +355,12 @@ export const TransactionsPage: React.FC = () => {
                     className="hover:bg-[#F8FAFC] transition-colors cursor-pointer"
                     onClick={() => openQuickDrawer(tx.id)}
                   >
-                    <td className="py-3 px-2.5">
-                      <div className="font-mono font-bold text-[#0F172A] flex items-center gap-1.5 whitespace-nowrap">
+                    <td className="py-3 px-2">
+                      <div className="font-mono font-bold text-[#0F172A] flex flex-wrap items-center gap-1.5">
                         <span>{tx.external_tx_id}</span>
                         <SyntheticBadge isSynthetic={tx.is_synthetic} />
                       </div>
-                      <div className="text-xs font-mono font-semibold text-[#334155] mt-0.5 whitespace-nowrap">
+                      <div className="text-xs font-mono font-semibold text-[#334155] mt-0.5">
                         {tx.merchant_id} •{" "}
                         <span className="uppercase">{tx.payment_method_category}</span>
                       </div>

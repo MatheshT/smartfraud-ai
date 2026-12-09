@@ -314,11 +314,11 @@ export const AlertsPage: React.FC = () => {
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="border-b border-[#CBD5E1] bg-[#F1F5F9] text-[#0F172A]">
-                <th className="py-3 px-3.5 font-bold">Transaction / Merchant</th>
-                <th className="py-3 px-3 font-bold">Amount &amp; Score</th>
-                <th className="py-3 px-3 font-bold">Detection Summary</th>
-                <th className="py-3 px-3 font-bold">Severity &amp; Status</th>
-                <th className="py-3 px-3.5 font-bold text-right">Actions</th>
+                <th className="py-3 px-2.5 font-bold">Transaction</th>
+                <th className="py-3 px-2 font-bold">Amount &amp; Score</th>
+                <th className="py-3 px-2 font-bold">Summary</th>
+                <th className="py-3 px-2 font-bold">Status</th>
+                <th className="py-3 px-2.5 font-bold text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#CBD5E1]">
@@ -333,11 +333,11 @@ export const AlertsPage: React.FC = () => {
                         : "border-l-4 border-l-transparent";
                 return (
                   <tr key={al.id} className={`hover:bg-[#F8FAFC] transition-colors ${urgencyBorder}`}>
-                    <td className="py-3 px-3.5">
-                      <div className="flex items-center gap-1.5 whitespace-nowrap">
+                    <td className="py-3 px-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <Link
                           to={`/transactions/${al.transaction_id}`}
-                          className="font-mono font-bold text-[#1E3A8A] hover:underline"
+                          className="font-mono font-bold text-[#1E3A8A] hover:underline break-all"
                         >
                           {al.external_tx_id || al.transaction_id}
                         </Link>
@@ -348,7 +348,7 @@ export const AlertsPage: React.FC = () => {
                       </div>
                     </td>
 
-                    <td className="py-3 px-3 whitespace-nowrap">
+                    <td className="py-3 px-2 whitespace-nowrap">
                       <div className="font-bold text-[#0F172A] sf-tabular">
                         {al.currency} {al.amount?.toLocaleString()}
                       </div>
@@ -357,11 +357,11 @@ export const AlertsPage: React.FC = () => {
                       </div>
                     </td>
 
-                    <td className="py-3 px-3 text-[#1E293B] max-w-[260px]">
-                      <p className="line-clamp-2 leading-snug" title={al.summary}>
+                    <td className="py-3 px-2 text-[#1E293B] min-w-[160px] max-w-[230px]">
+                      <p className="leading-snug text-xs" title={al.summary}>
                         {al.summary}
                       </p>
-                      <span className="text-xs text-[#334155]">
+                      <span className="text-xs text-[#334155] block mt-0.5">
                         {new Date(al.created_at).toLocaleString([], {
                           month: "short",
                           day: "numeric",
@@ -371,16 +371,16 @@ export const AlertsPage: React.FC = () => {
                       </span>
                     </td>
 
-                    <td className="py-3 px-3">
-                      <div className="flex flex-wrap items-center gap-1.5">
+                    <td className="py-3 px-2">
+                      <div className="flex flex-col items-start gap-1">
                         <RiskLevelBadge level={al.risk_level} />
                         <DecisionBadge decision={al.decision} />
                         <StatusBadge status={al.status} />
                       </div>
                     </td>
 
-                    <td className="py-3 px-3.5 text-right">
-                      <div className="inline-flex flex-wrap items-center justify-end gap-1.5 w-[250px]">
+                    <td className="py-3 px-2.5 text-right">
+                      <div className="inline-flex flex-wrap items-center justify-end gap-1.5 max-w-[185px]">
                         <Button
                           variant="outline"
                           size="sm"

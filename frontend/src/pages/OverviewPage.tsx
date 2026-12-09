@@ -346,8 +346,8 @@ export const OverviewPage: React.FC = () => {
         </div>
 
         {/* Docked Portfolio Risk Spectrum & Engine Telemetry */}
-        <div className="relative rounded-[14px] bg-[#142966] border border-[#3B82F6]/35 p-4 grid grid-cols-1 2xl:grid-cols-12 gap-4 items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-          <div className="2xl:col-span-5 space-y-2.5">
+        <div className="relative rounded-[14px] bg-[#142966] border border-[#3B82F6]/35 p-4 grid grid-cols-1 gap-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+          <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-white">
               <span className="inline-flex items-center gap-1.5">
                 <Gauge className="w-4 h-4 text-[#93C5FD]" />
@@ -382,7 +382,7 @@ export const OverviewPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="2xl:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t 2xl:border-t-0 2xl:border-l border-[#3B82F6]/30 pt-3 2xl:pt-0 2xl:pl-4 text-xs sf-tabular">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-[#3B82F6]/30 pt-3.5 text-xs sf-tabular">
             <div className="p-2.5 rounded-[10px] bg-[#183178] border border-[#60A5FA]/30">
               <div className="text-[#DBEAFE] font-semibold flex items-center gap-1 whitespace-nowrap">
                 <Zap className="w-3.5 h-3.5 text-[#93C5FD] shrink-0" />
@@ -548,7 +548,7 @@ export const OverviewPage: React.FC = () => {
                 />
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={data.time_trends}>
+                    <AreaChart data={data.time_trends} margin={{ top: 8, right: 32, left: 0, bottom: 4 }}>
                       <defs>
                         <linearGradient id="sfGradTotal" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="5%" stopColor="#234DE0" stopOpacity={0.22} />
@@ -650,7 +650,7 @@ export const OverviewPage: React.FC = () => {
                 />
                 <div className="h-60">
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={data.time_trends}>
+                    <LineChart data={data.time_trends} margin={{ top: 8, right: 32, left: 0, bottom: 4 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                       <XAxis dataKey="bucket" tick={{ fontSize: 13, fill: "#1E293B", fontFamily: "var(--sf-font-mono)" }} />
                       <YAxis domain={[0, 100]} tick={{ fontSize: 13, fill: "#1E293B", fontFamily: "var(--sf-font-mono)" }} />
@@ -854,7 +854,7 @@ export const OverviewPage: React.FC = () => {
             )}
 
             {/* Live Watchlists with Quick Inline Triage & Evidence Drawer */}
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-6">
               <Card padding="none">
                 <div className="p-5 border-b border-[#CBD5E1] flex items-center justify-between">
                   <div>
@@ -899,7 +899,7 @@ export const OverviewPage: React.FC = () => {
                               >
                                 {tx.external_tx_id}
                               </Link>
-                              <div className="text-xs text-[#334155] truncate max-w-[175px]">
+                              <div className="text-xs text-[#334155] leading-snug mt-0.5">
                                 {tx.primary_reason || tx.merchant_id}
                               </div>
                             </td>
@@ -990,8 +990,8 @@ export const OverviewPage: React.FC = () => {
                                   <RiskLevelBadge level={al.risk_level} />
                                 </div>
                               </td>
-                              <td className="py-3 px-3 text-[#1E293B] max-w-[190px]">
-                                <span className="line-clamp-2 text-xs leading-snug" title={al.summary}>
+                              <td className="py-3 px-3 text-[#1E293B] max-w-[340px]">
+                                <span className="text-xs leading-snug block" title={al.summary}>
                                   {al.summary}
                                 </span>
                               </td>

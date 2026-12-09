@@ -252,7 +252,7 @@ export const TransactionDetailPage: React.FC = () => {
         </div>
         <div>
           <div className="text-[#334155] font-semibold">Sanitized Payload Note</div>
-          <div className="text-[#1E293B] truncate mt-0.5" title={tx.sanitized_note || "None"}>
+          <div className="text-[#1E293B] leading-snug break-words mt-0.5" title={tx.sanitized_note || "None"}>
             {tx.sanitized_note || "None provided"}
           </div>
         </div>
